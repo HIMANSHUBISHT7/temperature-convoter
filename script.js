@@ -1,21 +1,32 @@
 document.getElementById('convert').onclick = tempConvert;
 document.getElementById('clear').onclick = clearForm;
 
-function tempConvert(){
-    var celsius = document.getElementById("celsius").value;
-    var fahrenheit = document.getElementById("fahrenheit").value;
+const celsiusBox = document.getElementById('celsius');
+const fahrenheitBox = document.getElementById('fahrenheit');
+const message = document.getElementById('message');
 
-    if(celsius != ''){
-        fahrenheit = (parseFloat(celsius) * 1.8) + 32;
-    }else{
-        celsius = (parseFloat(fahrenheit) - 32) / 1.8;
+function tempConvert() {
+    message.textContent = '';
+    // Celsius wins if both boxes are filled; otherwise convert whichever box has a value
+    const fromCelsius = celsiusBox.value.trim() !== '';
+    const typed = (fromCelsius ? celsiusBox : fahrenheitBox).value.trim();
+    const value = Number(typed);
+    if (typed === '' || Number.isNaN(value)) {
+        message.textContent = typed === '' ? 'Enter a temperature in one of the boxes.'
+                                           : `"${typed}" is not a number.`;
+        return;
     }
-
-    document.getElementById('celsius').value = parseFloat(celsius).toFixed(1);
-    document.getElementById('fahrenheit').value = parseFloat(fahrenheit).toFixed(1);
+    if (fromCelsius) {
+        fahrenheitBox.value = (value * 1.8 + 32).toFixed(1);
+        celsiusBox.value = value.toFixed(1);
+    } else {
+        celsiusBox.value = ((value - 32) / 1.8).toFixed(1);
+        fahrenheitBox.value = value.toFixed(1);
+    }
 }
 
-function clearForm(){
-    document.getElementById('celsius').value = '';
-    document.getElementById('fahrenheit').value = '';
+function clearForm() {
+    celsiusBox.value = '';
+    fahrenheitBox.value = '';
+    message.textContent = '';
 }
