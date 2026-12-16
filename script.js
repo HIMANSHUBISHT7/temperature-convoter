@@ -1,13 +1,22 @@
-document.getElementById('convert').onclick = tempConvert;
+document.getElementById('form').addEventListener('submit', (event) => {
+    event.preventDefault(); // stay on the page
+    tempConvert();
+});
 document.getElementById('clear').onclick = clearForm;
 
 const celsiusBox = document.getElementById('celsius');
 const fahrenheitBox = document.getElementById('fahrenheit');
 const message = document.getElementById('message');
 
+// entering a box selects its number, so typing replaces it (after the click has placed the cursor)
+for (const box of [celsiusBox, fahrenheitBox]) box.onfocus = () => setTimeout(() => box.select());
+
+// typing in one box empties the other, so it is always clear which value to convert
+celsiusBox.oninput = () => { fahrenheitBox.value = ''; message.textContent = ''; };
+fahrenheitBox.oninput = () => { celsiusBox.value = ''; message.textContent = ''; };
+
 function tempConvert() {
     message.textContent = '';
-    // Celsius wins if both boxes are filled; otherwise convert whichever box has a value
     const fromCelsius = celsiusBox.value.trim() !== '';
     const typed = (fromCelsius ? celsiusBox : fahrenheitBox).value.trim();
     const value = Number(typed);
